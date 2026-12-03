@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDWELD — Chain words, feed the reactor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo">WORD<span>WELD</span></div>
+    <div class="top-stats">
+      <div class="stat"><span>LEVEL</span><b id="level">1</b></div>
+      <div class="stat"><span>SCORE</span><b id="score">0</b></div>
+      <div class="stat"><span>TARGET</span><b id="target">1200</b></div>
+      <div class="stat"><span>BEST</span><b id="best">0</b></div>
+      <button id="soundBtn" type="button">🔊 SOUND ON</button>
+    </div>
+  </header>
+
+  <div id="fuseWrap" aria-label="fuse timer">
+    <span class="fuse-label">FUSE</span>
+    <div id="fuseTrack"><div id="fuseBar"></div></div>
+    <span id="fuseText">90s</span>
+  </div>
+
+  <div id="chainRow">
+    <div id="chainLink">CHAIN LINK&nbsp; <b id="linkLetter" class="any">ANY</b></div>
+    <div class="chain-meta">CHAIN <b id="chainCount">0</b></div>
+    <div class="chain-meta">COMBO <b id="combo">×1</b></div>
+    <div class="chain-meta">HINTS <b id="hintCount">3</b></div>
+  </div>
+
+  <main id="board" role="grid" aria-label="letter board"></main>
+
+  <div id="trayRow">
+    <div id="tray" class="tray-empty">Pick adjacent tiles to spell a word…</div>
+    <div id="trayNote"></div>
+    <div class="tray-actions">
+      <button id="submitBtn" type="button" class="act primary">WELD ⏎</button>
+      <button id="undoBtn" type="button" class="act">UNDO ⌫</button>
+      <button id="hintBtn" type="button" class="act">HINT (H)</button>
+      <button id="clearBtn" type="button" class="act">CLEAR</button>
+    </div>
+  </div>
+
+  <div id="banner" aria-live="polite"></div>
+
+  <div id="overlay" class="hidden"><div id="panel" role="dialog" aria-modal="true"></div></div>
+
+  <footer id="help">Click tiles or type letters • Enter = weld • Backspace = undo • H = hint • Esc = clear • Every word must start with the chain link letter.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
